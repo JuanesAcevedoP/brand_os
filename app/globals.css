@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-emerald: #10b981;
+  --color-brand-emerald-light: rgba(16, 185, 129, 0.1);
+  --color-brand-blue: #3b82f6;
+  --color-brand-blue-light: rgba(59, 130, 246, 0.1);
+  --color-brand-dark: #020617;
+}
+
+:root {
+    --bg-dark: #020617;
+    --glass-bg: rgba(15, 23, 42, 0.7);
+    --transition-speed: 0.6s;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: #f1f5f9;
+    transition: background-color var(--transition-speed) ease;
+}
+
+/* Glassmorphism Dark */
+.glass-nav {
+    background: rgba(2, 6, 23, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-dark {
+    background: rgba(2, 6, 23, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Brand Elements */
+.brand-logo-box {
+    background: #10b981;
+    color: #020617;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.badge-pill {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+/* Animations */
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.cursor-blink {
+    display: inline-block;
+    animation: blink 1s infinite;
+}
+
+/* Theme Variations (Darker) */
+.theme-danny { background-color: #0c1a33 !important; }
+.theme-joseph { background-color: #261a0d !important; }
+.theme-juanes { background-color: #020617 !important; }
+
+/* Custom Hover Effects */
+.node-card {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.node-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+/* Preloader */
+.preloader-bg {
+    background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+}

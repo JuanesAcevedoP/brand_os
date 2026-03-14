@@ -15,7 +15,6 @@ export default function BrandOSPage() {
   const teamService = useMemo(() => new TeamService(), []);
   const members = teamService.getAllMembers();
   
-  const [showModal, setShowModal] = useState(false);
   const [systemStatus, setSystemStatus] = useState<SystemStatus>('loading');
   const [syncedNodes, setSyncedNodes] = useState<string[]>([]);
   const [terminalLogs, setTerminalLogs] = useState<string[]>([]);
@@ -210,19 +209,6 @@ export default function BrandOSPage() {
               </div>
             </motion.div>
           </div>
-
-          {/* QR Action at the bottom of left column */}
-          <motion.button
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setShowModal(true)}
-            className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-8 py-3 rounded-full font-bold tracking-widest uppercase flex items-center gap-3 shadow-lg shadow-emerald-500/20 transition-all"
-          >
-            <Code size={20} />
-            Portfolio QR
-          </motion.button>
         </div>
 
         {/* Right Section: Vertical Console */}
@@ -322,49 +308,6 @@ export default function BrandOSPage() {
           </div>
         </div>
       </main>
-
-      {/* QR Modal */}
-      <AnimatePresence>
-        {showModal && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setShowModal(false)}
-              className="absolute inset-0 bg-slate-950/90 backdrop-blur-xl"
-            />
-            <motion.div 
-              initial={{ scale: 0.9, opacity: 0, y: 20 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              className="relative bg-slate-900 border border-white/10 rounded-3xl shadow-2xl p-8 max-w-md w-full text-center"
-            >
-              <button 
-                onClick={() => setShowModal(false)}
-                className="absolute top-6 right-6 text-slate-500 hover:text-white transition-colors"
-              >
-                <X size={24} />
-              </button>
-              <h3 className="text-2xl font-bold mb-2 text-white">System Portfolio</h3>
-              <p className="text-slate-400 mb-8 text-sm">Escanea para acceder al portafolio completo del equipo.</p>
-              <div className="bg-slate-950 p-6 rounded-2xl mb-6 border border-white/5 inline-block">
-                <Image 
-                  src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://brand-os.tech&color=10b981&bgcolor=020617" 
-                  alt="QR Code" 
-                  width={200}
-                  height={200}
-                  className="rounded-xl shadow-sm"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-              <div className="text-emerald-500 font-monospace text-xs tracking-widest bg-emerald-500/5 py-2 rounded-full border border-emerald-500/10">
-                VIRTUAL_PORTFOLIO_LINK
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
 
       <style jsx>{`
         .glass-dark {
